@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XSmartLocker × ADELA — Smart Locker cho sân Pickleball</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#04100A;--deep:#081408;--card:#0D1F10;--card2:#122016;
+  --green:#16A34A;--lime:#84CC16;--lime2:#BEF264;
+  --gold:#D4AF37;--gold2:#F0D060;
+  --ghost:#EEF5EE;--muted:#6A8A72;
+  --border:rgba(22,163,74,0.15);--borderp:rgba(22,163,74,0.35);
+  --white:#FFFFFF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--void);color:var(--ghost);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 60% 50% at 80% 10%,rgba(22,163,74,0.10) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 80%,rgba(132,204,22,0.06) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 50%,rgba(212,175,55,0.04) 0%,transparent 60%);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(4,16,10,0.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;letter-spacing:0.5px;color:var(--ghost);}
+.nav-logo em{color:var(--lime);font-style:italic;}
+.nav-cta{background:linear-gradient(135deg,var(--green),var(--lime));color:var(--void);font-weight:700;font-size:13px;padding:9px 22px;border-radius:40px;text-decoration:none;box-shadow:0 4px 20px rgba(22,163,74,0.35);transition:all 0.2s;}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(22,163,74,0.55);}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:110px 40px 80px;position:relative;overflow:hidden;z-index:1;}
+#hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(22,163,74,0.04) 80px),repeating-linear-gradient(0deg,transparent,transparent 79px,rgba(22,163,74,0.04) 80px);}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(22,163,74,0.10);border:1px solid rgba(22,163,74,0.28);border-radius:40px;padding:5px 16px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:28px;width:fit-content;}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--lime2);box-shadow:0 0 8px var(--lime);animation:heartbeat 1.5s ease-in-out infinite;}
+@keyframes heartbeat{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.4);opacity:0.6;}}
+.hero-kicker{font-size:15px;color:var(--muted);margin-bottom:12px;}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,7.5vw,88px);font-weight:700;line-height:0.95;letter-spacing:-1.5px;margin-bottom:24px;}
+.hero-h1 .line1{display:block;color:var(--ghost);}
+.hero-h1 .line2{display:block;background:linear-gradient(90deg,var(--lime),var(--lime2),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-style:italic;}
+.hero-h1 .line3{display:block;color:rgba(238,245,238,0.3);}
+.hero-desc{font-size:16px;color:var(--muted);line-height:1.8;max-width:520px;margin:24px 0 40px;}
+.hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:44px;}
+.hpill{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:40px;padding:7px 16px;font-size:12px;font-weight:500;color:var(--ghost);transition:border-color 0.2s;}
+.hpill:hover{border-color:rgba(22,163,74,0.4);}
+.hero-ctas{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.btn-glow{background:linear-gradient(135deg,var(--green),var(--lime));color:var(--void);font-weight:700;font-size:14px;padding:14px 32px;border-radius:40px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 32px rgba(22,163,74,0.3);transition:all 0.25s;}
+.btn-glow:hover{transform:translateY(-2px);box-shadow:0 4px 40px rgba(22,163,74,0.5);}
+.btn-ghost-nav{color:var(--ghost);font-size:14px;font-weight:500;padding:14px 24px;border-radius:40px;border:1px solid rgba(255,255,255,0.1);text-decoration:none;transition:all 0.2s;}
+.btn-ghost-nav:hover{border-color:rgba(255,255,255,0.25);}
+
+.div-line{height:1px;background:linear-gradient(90deg,transparent,rgba(22,163,74,0.3),rgba(132,204,22,0.2),transparent);margin:0 40px;}
+
+/* SECTIONS */
+section{padding:90px 40px;position:relative;z-index:1;max-width:1140px;margin:0 auto;}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;}
+.eyebrow.green{color:var(--lime);}
+.eyebrow.gold{color:var(--gold);}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4.5vw,50px);font-weight:700;line-height:1.08;color:var(--ghost);margin-bottom:14px;letter-spacing:-0.5px;}
+.sec-title em{color:var(--lime);font-style:italic;}
+.sec-title .gold{color:var(--gold);font-style:italic;}
+.sec-sub{font-size:15px;color:var(--muted);max-width:560px;line-height:1.8;}
+
+/* LOCKER TYPES — Private vs Public */
+.locker-types{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:52px;}
+.ltype-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:border-color 0.25s;}
+.ltype-card:hover{border-color:var(--borderp);}
+.ltype-card.private{border-color:rgba(212,175,55,0.3);}
+.ltype-head{padding:28px 30px 20px;}
+.ltype-badge{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;display:block;}
+.ltype-badge.gold{color:var(--gold);}
+.ltype-badge.lime{color:var(--lime);}
+.ltype-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--ghost);margin-bottom:6px;}
+.ltype-sub{font-size:13px;color:var(--muted);}
+.ltype-body{padding:0 30px 28px;}
+.ltype-list{list-style:none;}
+.ltype-list li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px;color:var(--muted);}
+.ltype-list li:last-child{border-bottom:none;}
+.ltype-list li .icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+.ltype-list li strong{color:var(--ghost);display:block;font-size:13px;margin-bottom:2px;}
+
+/* FEATURES GRID */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:52px;}
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px 30px;transition:border-color 0.25s,box-shadow 0.25s;}
+.feat-card:hover{border-color:var(--borderp);box-shadow:0 8px 40px rgba(22,163,74,0.08);}
+.feat-card.span2{grid-column:1/-1;}
+.feat-icon{font-size:28px;margin-bottom:18px;}
+.feat-title{font-size:17px;font-weight:700;color:var(--ghost);margin-bottom:10px;}
+.feat-desc{font-size:14px;color:var(--muted);line-height:1.75;}
+.feat-tag{display:inline-block;margin-top:14px;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.25);color:var(--lime);font-size:11px;font-weight:600;letter-spacing:1px;padding:4px 12px;border-radius:40px;}
+.feat-tag.gold-tag{background:rgba(212,175,55,0.10);border-color:rgba(212,175,55,0.25);color:var(--gold);}
+
+/* PRODUCTS */
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px;}
+.prod-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:border-color 0.25s,transform 0.25s;}
+.prod-card:hover{border-color:var(--borderp);transform:translateY(-3px);}
+.prod-card.featured{border-color:rgba(132,204,22,0.4);box-shadow:0 0 0 1px rgba(132,204,22,0.10);}
+.prod-head{padding:28px 28px 20px;border-bottom:1px solid var(--border);background:rgba(22,163,74,0.04);}
+.prod-badge{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:10px;display:block;}
+.prod-name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--ghost);margin-bottom:4px;}
+.prod-sub{font-size:12px;color:var(--muted);}
+.prod-body{padding:24px 28px;}
+.prod-spec{list-style:none;}
+.prod-spec li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px;}
+.prod-spec li:last-child{border-bottom:none;}
+.sk{color:var(--muted);flex-shrink:0;}
+.sv{font-weight:600;color:var(--ghost);text-align:right;}
+.prod-oto{list-style:none;margin-top:16px;}
+.prod-oto li{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:12px;color:var(--muted);}
+.prod-oto li::before{content:'◆';color:var(--lime);font-size:8px;flex-shrink:0;}
+.prod-price-box{margin:20px 28px 28px;padding:20px;background:rgba(22,163,74,0.07);border:1px solid rgba(22,163,74,0.18);border-radius:14px;}
+.prod-price-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:4px;}
+.prod-price-val{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:var(--ghost);}
+.prod-price-note{font-size:11px;color:var(--muted);margin-top:4px;}
+.prod-cta{display:block;margin:0 28px 28px;text-align:center;background:linear-gradient(135deg,var(--green),var(--lime));color:var(--void);padding:14px;border-radius:40px;font-weight:700;font-size:14px;text-decoration:none;transition:opacity 0.2s;}
+.prod-cta:hover{opacity:0.88;}
+
+/* HOW */
+.steps-how{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:52px;position:relative;}
+.steps-how::before{content:'';position:absolute;top:28px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,var(--green),rgba(22,163,74,0.1));}
+.step-how{padding:0 16px;text-align:center;position:relative;}
+.step-num-how{width:56px;height:56px;border:1.5px solid var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--lime);background:var(--void);position:relative;z-index:1;}
+.step-how h3{font-size:14px;font-weight:700;color:var(--ghost);margin-bottom:8px;}
+.step-how p{font-size:12px;color:var(--muted);line-height:1.65;}
+
+/* P&L */
+.model-section{max-width:1140px;margin:0 auto;padding:0 40px 90px;position:relative;z-index:1;}
+.model-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;}
+.model-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px 32px;}
+.model-box-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--ghost);margin-bottom:6px;}
+.model-box-sub{font-size:13px;color:var(--muted);margin-bottom:28px;line-height:1.6;}
+.model-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px;}
+.model-row:last-child{border-bottom:none;}
+.model-key{color:var(--muted);}
+.model-val{font-weight:600;color:var(--ghost);}
+.model-val.lime{color:var(--lime);}
+.model-val.gold{color:var(--gold);}
+.model-total{margin-top:20px;padding:18px 20px;background:rgba(22,163,74,0.08);border:1px solid rgba(22,163,74,0.2);border-radius:12px;display:flex;justify-content:space-between;align-items:center;}
+.model-total-label{font-size:13px;font-weight:600;color:var(--ghost);}
+.model-total-val{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--lime);}
+
+.calc-box{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:36px 32px;}
+.calc-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--ghost);margin-bottom:6px;}
+.pnl-section-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin:20px 0 12px;}
+.pnl-hint{font-size:11px;color:var(--muted);background:rgba(22,163,74,0.07);border:1px solid rgba(22,163,74,0.15);border-radius:8px;padding:8px 12px;margin-bottom:12px;line-height:1.6;}
+.pnl-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);gap:12px;}
+.pnl-label{font-size:12px;color:var(--muted);flex:1;}
+.pnl-input{width:110px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:6px 10px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ghost);outline:none;text-align:right;transition:border-color 0.2s;}
+.pnl-input:focus{border-color:var(--lime);}
+.pnl-sub-result{font-size:11px;color:var(--lime);padding:6px 0 2px;opacity:0.8;}
+.pnl-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;}
+.pnl-result-item{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;}
+.pnl-result-item.highlight{grid-column:1/-1;background:rgba(22,163,74,0.08);border-color:rgba(22,163,74,0.25);}
+.pnl-result-label{font-size:11px;color:var(--muted);margin-bottom:6px;}
+.pnl-result-val{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--ghost);}
+.pnl-result-val.lime{color:var(--lime);}
+.pnl-result-val.gold{color:var(--gold);}
+
+/* CTA */
+.cta-wrap{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--deep) 0%,rgba(8,30,12,0.95) 100%);border-top:1px solid var(--border);padding:100px 40px;text-align:center;}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(22,163,74,0.15) 0%,transparent 70%);pointer-events:none;}
+.cta-h{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,58px);font-weight:700;color:var(--ghost);line-height:1.1;letter-spacing:-1px;margin-bottom:20px;position:relative;z-index:1;}
+.cta-h em{color:var(--lime);font-style:italic;}
+.cta-p{font-size:16px;color:var(--muted);max-width:540px;margin:0 auto 52px;line-height:1.8;position:relative;z-index:1;}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:860px;margin:0 auto 52px;text-align:left;}
+.step-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;position:relative;z-index:1;}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:rgba(22,163,74,0.2);margin-bottom:12px;line-height:1;}
+.step-title{font-size:15px;font-weight:700;color:var(--ghost);margin-bottom:8px;}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.7;}
+.cta-contact{display:inline-flex;align-items:center;gap:32px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 36px;position:relative;z-index:1;text-align:left;}
+.cta-info{display:flex;flex-direction:column;gap:4px;}
+.cta-info p{font-size:12px;color:var(--muted);}
+.cta-info strong{font-size:15px;font-weight:700;color:var(--ghost);}
+.cta-info span{font-size:12px;color:var(--muted);}
+.cta-btn{background:linear-gradient(135deg,var(--green),var(--lime));color:var(--void);font-weight:700;font-size:14px;padding:14px 28px;border-radius:40px;text-decoration:none;white-space:nowrap;box-shadow:0 4px 24px rgba(22,163,74,0.35);transition:all 0.2s;}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 6px 32px rgba(22,163,74,0.5);}
+
+/* FORM */
+.form-wrap{max-width:640px;margin:52px auto 0;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{margin-bottom:18px;}
+.form-label{display:block;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.form-control{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:12px 16px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ghost);outline:none;transition:border-color 0.2s;}
+.form-control::placeholder{color:rgba(255,255,255,0.2);}
+.form-control:focus{border-color:var(--lime);}
+.form-control option{background:var(--card);}
+.radio-group{display:flex;flex-direction:column;gap:10px;}
+.radio-card{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px 16px;font-size:13px;color:rgba(238,245,238,0.7);cursor:pointer;transition:border-color 0.2s;}
+.radio-card:has(input:checked){border-color:var(--lime);color:var(--lime);}
+.radio-card input{accent-color:var(--lime);}
+.form-submit{width:100%;background:linear-gradient(135deg,var(--green),var(--lime));color:var(--void);border:none;padding:16px;border-radius:40px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:opacity 0.2s;margin-top:8px;box-shadow:0 4px 24px rgba(22,163,74,0.3);}
+.form-submit:hover{opacity:0.88;}
+.form-submit:disabled{opacity:0.45;cursor:not-allowed;}
+.form-success{display:none;text-align:center;padding:40px 20px;color:var(--ghost);}
+.form-success .check{font-size:3rem;margin-bottom:16px;}
+.form-success h3{font-size:1.3rem;font-weight:700;margin-bottom:10px;}
+.form-success p{color:var(--muted);line-height:1.7;}
+
+footer{background:rgba(4,16,10,0.95);border-top:1px solid var(--border);padding:32px 40px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8;position:relative;z-index:1;}
+footer a{color:var(--lime);text-decoration:none;}
+
+.hero-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:36px 0 44px;}
+.hstat{background:rgba(255,255,255,0.04);border:1px solid rgba(22,163,74,0.18);border-radius:14px;padding:20px 18px;}
+.hstat-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--lime);line-height:1;margin-bottom:8px;}
+.hstat-label{font-size:12px;color:var(--ghost);font-weight:600;line-height:1.5;}
+.hstat-label span{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:3px;}
+@media(max-width:768px){.hero-stats-grid{grid-template-columns:1fr 1fr;}}
+.pricing-toggle{display:flex;gap:8px;margin:32px 0 24px;}
+.ptoggle{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;padding:10px 28px;border-radius:40px;cursor:pointer;transition:all 0.2s;}
+.ptoggle.active{background:linear-gradient(135deg,var(--green),var(--lime));color:var(--void);border-color:transparent;}
+.rent-detail{margin-top:16px;border-top:1px solid rgba(255,255,255,0.08);padding-top:14px;}
+.rent-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:var(--muted);}
+.rent-row:last-child{border-bottom:none;}
+.rent-row.highlight-row{margin-top:6px;padding-top:10px;border-top:1px solid rgba(22,163,74,0.2);border-bottom:none;}
+.rv{font-weight:700;color:var(--ghost);}
+.rv.lime{color:var(--lime);}
+.pricing-note{margin-top:24px;background:rgba(22,163,74,0.06);border:1px solid rgba(22,163,74,0.15);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--muted);line-height:1.7;}
+.pricing-note strong{color:var(--ghost);}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+@media(max-width:768px){
+  nav{padding:14px 20px;}
+  #hero{padding:100px 20px 60px;}
+  section{padding:60px 20px;}
+  .locker-types{grid-template-columns:1fr;}
+  .feat-grid{grid-template-columns:1fr;}
+  .feat-card.span2{grid-column:auto;}
+  .prod-grid{grid-template-columns:1fr;}
+  .steps-how{grid-template-columns:1fr 1fr;}
+  .steps-how::before{display:none;}
+  .model-grid{grid-template-columns:1fr;}
+  .model-section{padding:0 20px 60px;}
+  .steps{grid-template-columns:1fr;}
+  .cta-contact{flex-direction:column;text-align:center;}
+  .form-row{grid-template-columns:1fr;}
+  .form-wrap{padding:28px 20px;}
+  footer{padding:28px 20px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">X<em>Smart</em>Locker <span style="font-family:'DM Sans';font-size:12px;color:var(--muted);font-weight:400;"> × ADELA</span></div>
+  <a href="#contact" class="nav-cta">Nhận báo giá →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow"><span class="eyebrow-dot"></span>Smart Locker cho sân Pickleball · by ADELA</div>
+  <h1 class="hero-h1">
+    <span class="line1">Một tủ.</span>
+    <span class="line2">Ba nguồn thu.</span>
+    <span class="line3">Hoàn vốn trong 2 tháng.</span>
+  </h1>
+  <p class="hero-desc">XSmartLocker tích hợp gửi đồ VIP, vending bán lẻ, nước hoa tự động, giặt là và CSKH — mua đứt một lần, không phí hàng tháng ngoài phí dịch vụ ADELA.</p>
+
+  <!-- Key stats -->
+  <div class="hero-stats-grid">
+    <div class="hstat">
+      <div class="hstat-num">~26 tr</div>
+      <div class="hstat-label">LN ròng/tháng tối đa<br><span>(XSmartLocker 18 · kịch bản đầy đủ)</span></div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num">~2 th</div>
+      <div class="hstat-label">Hoàn vốn tủ 51 triệu<br><span>(dự kiến với 16 ô hoạt động)</span></div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num">6</div>
+      <div class="hstat-label">Tính năng tích hợp<br><span>Gửi đồ · Vending · Nước hoa · Giặt là · CSKH · Dashboard</span></div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num">0đ</div>
+      <div class="hstat-label">Chi phí nhân sự vận hành<br><span>Tủ tự phục vụ hoàn toàn</span></div>
+    </div>
+  </div>
+
+  <div class="hero-ctas">
+    <a href="#contact" class="btn-glow">Nhận báo giá miễn phí →</a>
+    <a href="#locker-types" class="btn-ghost-nav">Xem tính năng</a>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- LOCKER TYPES -->
+<section id="locker-types">
+  <div class="eyebrow green">Cấu trúc tủ</div>
+  <h2 class="sec-title">Hai loại ô — <em>hai trải nghiệm</em></h2>
+  <p class="sec-sub">Mỗi tủ XSmartLocker có hai nhóm ô phục vụ hai đối tượng khách hàng khác nhau của sân.</p>
+  <div class="locker-types">
+
+    <div class="ltype-card private reveal">
+      <div class="ltype-head">
+        <span class="ltype-badge gold">🏅 Ô Private — Thành viên</span>
+        <div class="ltype-name">Private Locker</div>
+        <div class="ltype-sub">Dành riêng cho khách có thẻ thành viên của sân</div>
+      </div>
+      <div class="ltype-body">
+        <ul class="ltype-list">
+          <li>
+            <span class="icon">👔</span>
+            <div><strong>Giá treo quần áo bên trong</strong>Treo áo khoác, balo, đồ thể thao — gọn gàng như tủ locker phòng gym cao cấp.</div>
+          </li>
+          <li>
+            <span class="icon">🔌</span>
+            <div><strong>Ổ cắm sạc điện thoại / thiết bị</strong>Cắm sạc trong lúc chơi, ra sân là pin đầy. Tiện ích nhỏ, ấn tượng lớn.</div>
+          </li>
+          <li>
+            <span class="icon">📱</span>
+            <div><strong>Mở khoá bằng App / QR / SMS PIN</strong>Thành viên mở tủ bằng app hoặc nhận mã PIN qua SMS, không cần chìa khoá.</div>
+          </li>
+          <li>
+            <span class="icon">👔</span>
+            <div><strong>Dịch vụ giặt là (add-on)</strong>Bỏ đồ vào ô Private trước khi chơi, đặt dịch vụ giặt là qua app — lấy đồ sạch sau trận. Thanh toán theo lần dùng.</div>
+          </li>
+          <li>
+            <span class="icon">🔔</span>
+            <div><strong>Thông báo & lịch sử truy cập</strong>Thành viên nhận thông báo mỗi khi tủ mở. Chủ sân xem log đầy đủ trên dashboard.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ltype-card reveal">
+      <div class="ltype-head">
+        <span class="ltype-badge lime">🔓 Ô Public — Khách vãng lai</span>
+        <div class="ltype-name">Public Locker</div>
+        <div class="ltype-sub">Không cần đăng ký — khách nào cũng dùng được</div>
+      </div>
+      <div class="ltype-body">
+        <ul class="ltype-list">
+          <li>
+            <span class="icon">📱</span>
+            <div><strong>Mở khoá bằng QR — không cần app</strong>Quét mã QR trên tủ, nhập SĐT, nhận mã PIN về SMS. Đơn giản nhất có thể.</div>
+          </li>
+          <li>
+            <span class="icon">🛍️</span>
+            <div><strong>Kết nối Shopee — đặt hàng TMĐT</strong>Khách đặt hàng Shopee ship thẳng về địa chỉ sân, hàng vào ô Public locker. Nhận thông báo, ra lấy. Không cần ở nhà chờ shipper.</div>
+          </li>
+          <li>
+            <span class="icon">⏱️</span>
+            <div><strong>Thuê theo giờ linh hoạt</strong>Chọn slot 1h / 2h / cả ngày, thanh toán QR. Tự động hết hạn sau thời gian đặt.</div>
+          </li>
+          <li>
+            <span class="icon">🔒</span>
+            <div><strong>Khoá cơ dự phòng</strong>Mất điện, mất mạng — vẫn có khoá cơ để lấy đồ. Không bao giờ bị nhốt đồ.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="eyebrow green">Hệ thống tích hợp</div>
+  <h2 class="sec-title">Nhiều hơn một <em>chiếc tủ</em></h2>
+  <p class="sec-sub">XSmartLocker là nền tảng vận hành — vending, nước hoa, CSKH và dashboard đều trong một thiết bị.</p>
+  <div class="feat-grid">
+    <div class="feat-card reveal">
+      <div class="feat-icon">🛍️</div>
+      <div class="feat-title">Vending machine tích hợp Shopee</div>
+      <div class="feat-desc">Ngăn vending bán nước uống, băng dán, phụ kiện thể thao — cơ chế cuộn lò xo, khách quét QR thanh toán, hàng ra ngay. Ngoài ra kết nối hệ thống Shopee để nhận đơn TMĐT ship về sân cho khách Public.</div>
+      <span class="feat-tag">Doanh thu thụ động</span>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-icon">✨</div>
+      <div class="feat-title">Module nước hoa tự động</div>
+      <div class="feat-desc">Sau trận đấu, khách xịt nước hoa xịn ngay tại sân — 1 lần xịt thanh toán qua QR (~0,4ml/lần). Motor cam-press kiểm soát chính xác từng lần xịt. Biên lợi nhuận 60–80%, không cần bảo quản lạnh.</div>
+      <span class="feat-tag">Biên LN 60–80%</span>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-icon">💬</div>
+      <div class="feat-title">Hệ thống nhắn tin CSKH tự động</div>
+      <div class="feat-desc">Tự động gửi thông báo qua app khi: khách check-in, tủ mở, hàng đến, đơn giặt là xong, slot sắp hết hạn. Chủ sân cũng có thể gửi thông báo đến thành viên qua dashboard — khuyến mãi, thông báo lịch sân, sự kiện.</div>
+      <span class="feat-tag">CSKH 0 nhân sự</span>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-icon">📊</div>
+      <div class="feat-title">Dashboard quản lý tủ</div>
+      <div class="feat-desc">Xem trạng thái từng ô theo thời gian thực, doanh thu theo ngày/tuần/tháng, lịch sử truy cập có log đầy đủ. Quản lý thành viên Private, theo dõi tồn kho vending, nhận cảnh báo khi ô hỏng hoặc tồn kho thấp — tất cả từ điện thoại.</div>
+      <span class="feat-tag">Quản lý từ xa</span>
+    </div>
+    <div class="feat-card span2 reveal">
+      <div class="feat-icon">👔</div>
+      <div class="feat-title">Dịch vụ giặt là tích hợp — thêm doanh thu không cần đầu tư thêm</div>
+      <div class="feat-desc">Thành viên đặt dịch vụ giặt là qua app trước khi đến sân. Bỏ đồ vào ô Private, đối tác giặt là đến lấy và trả lại vào đúng ô — khách lấy đồ sạch khi về. Chủ sân hưởng hoa hồng theo mỗi đơn, không cần quản lý thêm bất cứ thứ gì.</div>
+      <span class="feat-tag gold-tag">Dịch vụ add-on · Thu hoa hồng</span>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="eyebrow green">Sản phẩm & Giá</div>
+  <h2 class="sec-title">Hai cấu hình — <em>mua hoặc thuê</em></h2>
+  <p class="sec-sub">Cùng đầy đủ tính năng — chọn hình thức phù hợp với dòng tiền của sân bạn.</p>
+
+  <!-- Toggle -->
+  <div class="pricing-toggle">
+    <button class="ptoggle active" onclick="setPricing('buy')">Mua đứt</button>
+    <button class="ptoggle" onclick="setPricing('rent')">Thuê tủ</button>
+  </div>
+
+  <div class="prod-grid">
+
+    <!-- XSmartLocker 8 -->
+    <div class="prod-card reveal">
+      <div class="prod-head">
+        <span class="prod-badge">Sân 2–4 court</span>
+        <div class="prod-name">XSmartLocker 8</div>
+        <div class="prod-sub">Cao 200cm · Sâu 60cm · Dài 90cm</div>
+      </div>
+      <div class="prod-body">
+        <ul class="prod-spec">
+          <li><span class="sk">Tổng số ô</span><span class="sv">8 ô</span></li>
+          <li><span class="sk">Ô lưu trữ (Private/Public)</span><span class="sv">6 ô</span></li>
+          <li><span class="sk">Ô Vending machine</span><span class="sv">1 ô</span></li>
+          <li><span class="sk">Ô Nước hoa tự động</span><span class="sv">1 ô</span></li>
+          <li><span class="sk">Giá treo quần áo (ô Private)</span><span class="sv">✓ Có</span></li>
+          <li><span class="sk">Ổ cắm sạc điện (ô Private)</span><span class="sv">✓ Có</span></li>
+          <li><span class="sk">Kết nối Shopee TMĐT</span><span class="sv">✓ Có</span></li>
+          <li><span class="sk">Mở khoá</span><span class="sv">QR · App · SMS PIN</span></li>
+          <li><span class="sk">Kết nối</span><span class="sv">WiFi · Pin dự phòng 4h</span></li>
+          <li><span class="sk">Dashboard quản lý</span><span class="sv">✓ Web + Mobile</span></li>
+          <li><span class="sk">Nhắn tin CSKH tự động</span><span class="sv">✓ Noti App</span></li>
+          <li><span class="sk">Phí dịch vụ ADELA</span><span class="sv">0,5% DT · min 3.500đ/ngày</span></li>
+        </ul>
+        <div style="margin-top:16px;font-size:11px;color:var(--muted);">Bao gồm lắp đặt, training staff, bảo hành 12 tháng</div>
+      </div>
+
+      <!-- BUY -->
+      <div class="prod-price-box pricing-buy">
+        <div class="prod-price-label">Mua đứt — sở hữu vĩnh viễn</div>
+        <div class="prod-price-val">36.000.000 đ</div>
+        <div class="prod-price-note">Thanh toán 1 lần · Không phí thuê · Doanh thu 100% của sân</div>
+      </div>
+      <!-- RENT -->
+      <div class="prod-price-box pricing-rent" style="display:none;">
+        <div class="prod-price-label">Thuê tủ — vốn thấp, dùng ngay</div>
+        <div class="prod-price-val">1.000.000 đ<span style="font-size:16px;font-weight:400;color:var(--muted);">/tháng</span></div>
+        <div class="rent-detail">
+          <div class="rent-row"><span>Đặt cọc (hoàn khi kết thúc)</span><span class="rv">18.000.000 đ</span></div>
+          <div class="rent-row"><span>Thuê tối thiểu</span><span class="rv">24 tháng</span></div>
+          <div class="rent-row"><span>Tổng chi phí 24 tháng</span><span class="rv">42.000.000 đ</span></div>
+          <div class="rent-row highlight-row"><span>So với mua đứt</span><span class="rv lime">Thêm 6 tr · Không cần 36 tr vốn ban đầu</span></div>
+        </div>
+      </div>
+      <a href="#contact" class="prod-cta">Đặt hàng / Nhận báo giá</a>
+    </div>
+
+    <!-- XSmartLocker 18 -->
+    <div class="prod-card featured reveal">
+      <div class="prod-head">
+        <span class="prod-badge">⭐ Phổ biến nhất · Sân 4–8 court</span>
+        <div class="prod-name">XSmartLocker 18</div>
+        <div class="prod-sub">Cao 200cm · Sâu 60cm · Dài 180cm</div>
+      </div>
+      <div class="prod-body">
+        <ul class="prod-spec">
+          <li><span class="sk">Tổng số ô</span><span class="sv">18 ô</span></li>
+          <li><span class="sk">Ô lưu trữ (Private/Public)</span><span class="sv">16 ô</span></li>
+          <li><span class="sk">Ô Vending machine</span><span class="sv">1 ô</span></li>
+          <li><span class="sk">Ô Nước hoa tự động</span><span class="sv">1 ô</span></li>
+          <li><span class="sk">Giá treo quần áo (ô Private)</span><span class="sv">✓ Có</span></li>
+          <li><span class="sk">Ổ cắm sạc điện (ô Private)</span><span class="sv">✓ Có</span></li>
+          <li><span class="sk">Kết nối Shopee TMĐT</span><span class="sv">✓ Có</span></li>
+          <li><span class="sk">Mở khoá</span><span class="sv">QR · App · SMS PIN</span></li>
+          <li><span class="sk">Kết nối</span><span class="sv">WiFi</span></li>
+          <li><span class="sk">Màn hình LED trạng thái</span><span class="sv">✓ Có</span></li>
+          <li><span class="sk">Dashboard quản lý</span><span class="sv">✓ Web + Mobile</span></li>
+          <li><span class="sk">Nhắn tin CSKH tự động</span><span class="sv">✓ Noti App</span></li>
+          <li><span class="sk">API tích hợp phần mềm đặt sân</span><span class="sv">✓ Có</span></li>
+          <li><span class="sk">Logo/màu sắc tuỳ chỉnh</span><span class="sv">✓ Theo brand sân</span></li>
+          <li><span class="sk">Phí dịch vụ ADELA</span><span class="sv">0,5% DT · min 3.500đ/ngày</span></li>
+        </ul>
+        <div style="margin-top:16px;font-size:11px;color:var(--muted);">Bao gồm lắp đặt, training staff, bảo hành 12 tháng, hỗ trợ ưu tiên 24h</div>
+      </div>
+
+      <!-- BUY -->
+      <div class="prod-price-box pricing-buy">
+        <div class="prod-price-label">Mua đứt — sở hữu vĩnh viễn</div>
+        <div class="prod-price-val">51.000.000 đ</div>
+        <div class="prod-price-note">Thanh toán 1 lần · Không phí thuê · Doanh thu 100% của sân</div>
+      </div>
+      <!-- RENT -->
+      <div class="prod-price-box pricing-rent" style="display:none;">
+        <div class="prod-price-label">Thuê tủ — vốn thấp, dùng ngay</div>
+        <div class="prod-price-val">1.400.000 đ<span style="font-size:16px;font-weight:400;color:var(--muted);">/tháng</span></div>
+        <div class="rent-detail">
+          <div class="rent-row"><span>Đặt cọc (hoàn khi kết thúc)</span><span class="rv">25.000.000 đ</span></div>
+          <div class="rent-row"><span>Thuê tối thiểu</span><span class="rv">24 tháng</span></div>
+          <div class="rent-row"><span>Tổng chi phí 24 tháng</span><span class="rv">58.600.000 đ</span></div>
+          <div class="rent-row highlight-row"><span>So với mua đứt</span><span class="rv lime">Thêm 7,6 tr · Không cần 51 tr vốn ban đầu</span></div>
+        </div>
+      </div>
+      <a href="#contact" class="prod-cta">Đặt hàng / Nhận báo giá</a>
+    </div>
+
+  </div>
+
+  <!-- Compare note -->
+  <div class="pricing-note" id="note-buy">
+    💡 <strong>Mua đứt:</strong> Chi phí một lần, sở hữu tủ vĩnh viễn. Chỉ còn phí dịch vụ ADELA 0,5% DT/tháng (min 3.500đ/ngày). Phù hợp sân đã có dòng tiền ổn định.
+  </div>
+  <div class="pricing-note" id="note-rent" style="display:none;">
+    💡 <strong>Thuê tủ:</strong> Vốn ban đầu thấp hơn nhiều. Phí thuê hàng tháng + phí DV ADELA 0,5% DT. Cam kết tối thiểu 24 tháng, sau đó có thể gia hạn hoặc mua lại. Phù hợp sân mới mở hoặc muốn thử nghiệm trước.
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- P&L -->
+<section style="padding-bottom:20px;">
+  <div class="eyebrow green">Hiệu quả đầu tư</div>
+  <h2 class="sec-title">Tủ hoàn vốn <span class="gold">như thế nào?</span></h2>
+  <p class="sec-sub">Xem mô hình doanh thu với XSmartLocker 18 và tự nhập số liệu sân của bạn.</p>
+</section>
+
+<div class="model-section">
+  <div class="model-grid">
+    <div class="model-box reveal">
+      <div class="model-box-title">Mô hình — XSmartLocker 18</div>
+      <div class="model-box-sub">16 ô lưu trữ · 1 ô vending · 1 ô nước hoa · Sân hoạt động 26 ngày/tháng</div>
+
+      <div class="pnl-section-label">🔐 Gửi giữ đồ (16 ô)</div>
+      <div class="model-row"><span class="model-key">Phí gửi / lượt</span><span class="model-val">20.000 đ</span></div>
+      <div class="model-row"><span class="model-key">Lượt / ô / ngày (tb)</span><span class="model-val">2 lượt</span></div>
+      <div class="model-row"><span class="model-key">Doanh thu / tháng</span><span class="model-val lime">16.640.000 đ</span></div>
+
+      <div class="pnl-section-label" style="margin-top:16px;">🛍️ Vending</div>
+      <div class="model-row"><span class="model-key">Biên LN trung bình</span><span class="model-val">55%</span></div>
+      <div class="model-row"><span class="model-key">LN gộp / tháng</span><span class="model-val lime">~3.500.000 đ</span></div>
+
+      <div class="pnl-section-label" style="margin-top:16px;">✨ Nước hoa (50 lần/ngày)</div>
+      <div class="model-row"><span class="model-key">Giá bán / lần xịt</span><span class="model-val">20.000 đ</span></div>
+      <div class="model-row"><span class="model-key">Biên LN</span><span class="model-val">~72%</span></div>
+      <div class="model-row"><span class="model-key">LN gộp / tháng</span><span class="model-val lime">~7.488.000 đ</span></div>
+
+      <div class="model-total">
+        <span class="model-total-label">LN ròng / tháng (ước tính)</span>
+        <span class="model-total-val">~26 triệu đ</span>
+      </div>
+      <div style="margin-top:12px;font-size:12px;color:var(--muted);line-height:1.6;">
+        💡 Tủ 51 triệu · Hoàn vốn trong <strong style="color:var(--lime)">~2 tháng</strong> với kịch bản trên.
+      </div>
+    </div>
+
+    <div class="calc-box reveal">
+      <div class="calc-title">Tự tính P&L cho sân của bạn</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:4px;line-height:1.7;">Điền số liệu thực tế — kết quả cập nhật ngay.</p>
+
+      <div class="pnl-section-label">🔐 Gửi giữ đồ</div>
+      <div class="pnl-row"><span class="pnl-label">Số ô lưu trữ</span><input class="pnl-input" type="number" id="i0" value="16" oninput="pnlCalc()"></div>
+      <div class="pnl-row"><span class="pnl-label">Phí gửi / lượt (đ)</span><input class="pnl-input" type="number" id="i1" value="20000" oninput="pnlCalc()"></div>
+      <div class="pnl-row"><span class="pnl-label">Lượt / ô / ngày</span><input class="pnl-input" type="number" id="i2" value="2" oninput="pnlCalc()"></div>
+      <div class="pnl-row" style="margin-bottom:4px;"><span class="pnl-label">Ngày hoạt động / tháng</span><input class="pnl-input" type="number" id="i3" value="26" oninput="pnlCalc()"></div>
+
+      <div class="pnl-section-label" style="margin-top:16px;">🛍️ Vending</div>
+      <div class="pnl-row"><span class="pnl-label">Giá mua vào / sp (đ)</span><input class="pnl-input" type="number" id="i4" value="15000" oninput="pnlCalc()"></div>
+      <div class="pnl-row"><span class="pnl-label">Giá bán ra / sp (đ)</span><input class="pnl-input" type="number" id="i5" value="35000" oninput="pnlCalc()"></div>
+      <div class="pnl-row" style="margin-bottom:4px;"><span class="pnl-label">Số sp bán / tháng</span><input class="pnl-input" type="number" id="i6" value="0" oninput="pnlCalc()"></div>
+      <div class="pnl-sub-result" id="vend-margin">Điền số sp để tính</div>
+
+      <div class="pnl-section-label" style="margin-top:8px;">✨ Nước hoa</div>
+      <div class="pnl-hint">💡 1 chai 100ml ≈ 250 lần xịt · 1 chai 50ml ≈ 125 lần (~0,4ml/lần)</div>
+      <div class="pnl-row"><span class="pnl-label">Giá mua vào / chai (đ)</span><input class="pnl-input" type="number" id="i7" value="500000" oninput="pnlCalc()"></div>
+      <div class="pnl-row"><span class="pnl-label">Dung tích chai (ml)</span><input class="pnl-input" type="number" id="i8" value="100" oninput="pnlCalc()"></div>
+      <div class="pnl-row"><span class="pnl-label">Giá bán / lần xịt (đ)</span><input class="pnl-input" type="number" id="i10" value="20000" oninput="pnlCalc()"></div>
+      <div class="pnl-row" style="margin-bottom:4px;"><span class="pnl-label">Số lần xịt / tháng</span><input class="pnl-input" type="number" id="i11" value="0" oninput="pnlCalc()"></div>
+      <div class="pnl-sub-result" id="perf-margin" style="margin-bottom:16px;">Điền số lần xịt để tính</div>
+
+      <div class="pnl-section-label">💰 Vốn đầu tư</div>
+      <div class="pnl-row"><span class="pnl-label">Giá tủ (đ)</span><input class="pnl-input" type="number" id="capex" value="51000000" oninput="pnlCalc()"></div>
+
+      <div class="pnl-result-grid">
+        <div class="pnl-result-item">
+          <div class="pnl-result-label">Doanh thu thô / tháng</div>
+          <div class="pnl-result-val lime" id="r1">—</div>
+        </div>
+        <div class="pnl-result-item">
+          <div class="pnl-result-label">Lợi nhuận gộp</div>
+          <div class="pnl-result-val lime" id="r2">—</div>
+        </div>
+        <div class="pnl-result-item">
+          <div class="pnl-result-label">Phí dịch vụ ADELA (0,5% · min 3.500đ/ngày)</div>
+          <div class="pnl-result-val" style="color:var(--muted)" id="r3">—</div>
+        </div>
+        <div class="pnl-result-item">
+          <div class="pnl-result-label">Hoàn vốn tủ</div>
+          <div class="pnl-result-val lime" id="r5">—</div>
+        </div>
+        <div class="pnl-result-item highlight">
+          <div class="pnl-result-label">Lợi nhuận ròng / tháng</div>
+          <div class="pnl-result-val gold" id="r4">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- CTA -->
+<section id="cta" style="max-width:none;padding:0;">
+  <div class="cta-wrap">
+    <div class="cta-glow"></div>
+    <div class="eyebrow green" style="display:flex;justify-content:center;margin-bottom:16px;">Bắt đầu</div>
+    <h2 class="cta-h reveal">Nâng tầm sân của bạn<br><em>ngay hôm nay.</em></h2>
+    <p class="cta-p reveal">Từ lúc khách đặt sân đến lúc rời đi — XSmartLocker biến mỗi điểm chạm thành trải nghiệm đáng nhớ và doanh thu thêm cho bạn.</p>
+    <div class="steps">
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Khảo sát & tư vấn miễn phí</div>
+        <div class="step-desc">ADELA đến tham quan sân, tư vấn vị trí đặt tủ, số ô và cấu hình tối ưu. Không ràng buộc.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">02</div>
+        <div class="step-title">Ký hợp đồng & sản xuất</div>
+        <div class="step-desc">Xác nhận cấu hình, tuỳ chỉnh màu sắc và logo theo brand sân. Sản xuất và giao hàng trong 2–3 tuần.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">03</div>
+        <div class="step-title">Lắp đặt & go-live</div>
+        <div class="step-desc">Kỹ thuật viên lắp đặt trong 1 ngày, training staff, kết nối hệ thống — sân hoạt động ngay.</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;">
+      <div class="cta-contact reveal">
+        <div class="cta-info">
+          <p>Liên hệ nhận tư vấn & báo giá</p>
+          <strong>ADELA Building · XSmartLocker</strong>
+          <span>tunglinh.nguyen@adela.com.vn · Hà Nội & TP.HCM</span>
+        </div>
+        <a href="#contact" class="cta-btn">Đăng ký tư vấn →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="contact" style="background:var(--deep);max-width:none;padding:80px 40px;">
+  <div style="text-align:center;margin-bottom:8px;max-width:1140px;margin:0 auto 8px;">
+    <div class="eyebrow green" style="display:flex;justify-content:center;margin-bottom:12px;">Liên hệ</div>
+    <h2 class="sec-title" style="text-align:center;">Nhận báo giá <em>miễn phí</em></h2>
+    <p class="sec-sub" style="margin:0 auto;text-align:center;">Đội ngũ ADELA sẽ liên hệ trong <strong style="color:var(--lime)">24 giờ</strong> để tư vấn cấu hình phù hợp.</p>
+  </div>
+  <div class="form-wrap">
+    <div id="formBlock">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Họ và tên *</label>
+          <input type="text" class="form-control" id="fname" placeholder="Nguyễn Văn A">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Số điện thoại *</label>
+          <input type="tel" class="form-control" id="fphone" placeholder="09xxxxxxxx">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tên sân / Thương hiệu *</label>
+        <input type="text" class="form-control" id="fsanname" placeholder="VD: Court 79 Pickleball">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Địa chỉ sân *</label>
+        <input type="text" class="form-control" id="faddress" placeholder="VD: Quận Cầu Giấy, Hà Nội">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Số lượng court</label>
+        <select class="form-control" id="fcourt">
+          <option value="">-- Chọn --</option>
+          <option value="2-4">2–4 court</option>
+          <option value="4-8">4–8 court</option>
+          <option value="8+">8+ court / chuỗi sân</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cấu hình quan tâm</label>
+        <div class="radio-group">
+          <div class="radio-card"><input type="radio" name="pkg" id="pk1" value="XSmartLocker8" checked><label for="pk1">XSmartLocker 8 — 8 ô (6 lưu trữ + 1 vending + 1 nước hoa) · 36 triệu</label></div>
+          <div class="radio-card"><input type="radio" name="pkg" id="pk2" value="XSmartLocker18"><label for="pk2">XSmartLocker 18 — 18 ô (16 lưu trữ + 1 vending + 1 nước hoa) · 51 triệu</label></div>
+          <div class="radio-card"><input type="radio" name="pkg" id="pk3" value="custom"><label for="pk3">Cấu hình tuỳ chỉnh / Nhiều tủ</label></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ghi chú</label>
+        <textarea class="form-control" id="fnote" rows="3" placeholder="Yêu cầu đặc biệt, câu hỏi thêm..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Gửi yêu cầu tư vấn →</button>
+      <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:14px;">Thông tin của bạn được bảo mật và chỉ dùng để liên hệ tư vấn.</p>
+    </div>
+    <div class="form-success" id="formSuccess">
+      <div class="check">✅</div>
+      <h3>Đã nhận yêu cầu!</h3>
+      <p>Cảm ơn bạn đã quan tâm đến XSmartLocker. Chuyên viên ADELA sẽ liên hệ trong vòng <strong>24 giờ làm việc</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong style="color:var(--ghost)">XSmartLocker</strong> — Smart Locker cho sân thể thao, phát triển bởi <a href="#">ADELA Building</a></p>
+  <p style="margin-top:4px;">Hà Nội · TP. Hồ Chí Minh · <a href="mailto:tunglinh.nguyen@adela.com.vn">tunglinh.nguyen@adela.com.vn</a></p>
+  <p style="margin-top:8px;">© 2026 Công ty Cổ phần ADELA Building · MST 0109853976</p>
+</footer>
+
+<script>
+function setPricing(mode){
+  document.querySelectorAll('.ptoggle').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.ptoggle[onclick="setPricing('${mode}')"]`).classList.add('active');
+  document.querySelectorAll('.pricing-buy').forEach(el=>el.style.display=mode==='buy'?'':'none');
+  document.querySelectorAll('.pricing-rent').forEach(el=>el.style.display=mode==='rent'?'':'none');
+  document.getElementById('note-buy').style.display=mode==='buy'?'':'none';
+  document.getElementById('note-rent').style.display=mode==='rent'?'':'none';
+}
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*70);obs.unobserve(e.target);}});
+},{threshold:0.1,rootMargin:'0px 0px -36px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+function pnlCalc(){
+  const v=id=>parseFloat(document.getElementById(id)?.value)||0;
+  const fmt=n=>{
+    if(Math.abs(n)>=1000000)return(n/1000000).toFixed(1)+' triệu';
+    if(Math.abs(n)>=1000)return(n/1000).toFixed(0)+'k';
+    return n.toFixed(0);
+  };
+  const oCnt=v('i0');
+  const storageRev=oCnt*v('i1')*v('i2')*v('i3');
+  const vendBuy=v('i4'),vendSell=v('i5'),vendQty=v('i6');
+  const vendRev=vendSell*vendQty,vendCost=vendBuy*vendQty,vendProfit=vendRev-vendCost;
+  const vendMargin=vendRev>0?((vendProfit/vendRev)*100).toFixed(0):0;
+  const vEl=document.getElementById('vend-margin');
+  if(vEl)vEl.textContent=vendQty>0?`DT: ${fmt(vendRev)}đ · Vốn: ${fmt(vendCost)}đ · Biên: ${vendMargin}%`:'Điền số sp bán / tháng để tính';
+  const perfBuy=v('i7'),perfMl=v('i8'),mlPerShot=0.4;
+  const shotsPerBottle=perfMl/mlPerShot;
+  const costPerShot=shotsPerBottle>0?perfBuy/shotsPerBottle:0;
+  const perfSell=v('i10'),perfQty=v('i11');
+  const perfRev=perfSell*perfQty,perfCost=costPerShot*perfQty,perfProfit=perfRev-perfCost;
+  const perfMargin=perfRev>0?((perfProfit/perfRev)*100).toFixed(0):0;
+  const pEl=document.getElementById('perf-margin');
+  if(pEl)pEl.textContent=shotsPerBottle>0?`1 chai → ${shotsPerBottle.toFixed(0)} lần · Vốn/lần: ${fmt(costPerShot)}đ · Biên: ${perfMargin}%`:'Điền dung tích chai để tính';
+  const totalRev=storageRev+vendRev+perfRev;
+  const grossProfit=storageRev+vendProfit+perfProfit;
+  const days=v('i3');
+  const payFee=Math.max(totalRev*0.005, days*3500);
+  const net=grossProfit-payFee;
+  const capex=v('capex');
+  const payback=net>0&&capex>0?Math.ceil(capex/net):null;
+  document.getElementById('r1').textContent=fmt(totalRev)+' đ';
+  document.getElementById('r2').textContent=fmt(grossProfit)+' đ';
+  document.getElementById('r3').textContent='−'+fmt(payFee)+' đ';
+  document.getElementById('r4').textContent=net>0?fmt(net)+' đ':'—';
+  document.getElementById('r5').textContent=payback?'~'+payback+' tháng':'—';
+}
+pnlCalc();
+
+async function submitForm(){
+  const name=document.getElementById('fname').value.trim();
+  const phone=document.getElementById('fphone').value.trim();
+  const sanname=document.getElementById('fsanname').value.trim();
+  const addr=document.getElementById('faddress').value.trim();
+  const court=document.getElementById('fcourt').value;
+  const pkg=document.querySelector('input[name="pkg"]:checked')?.value||'';
+  const note=document.getElementById('fnote').value.trim();
+  if(!name||!phone||!sanname||!addr){alert('Vui lòng điền đầy đủ họ tên, số điện thoại, tên sân và địa chỉ.');return;}
+  const btn=document.querySelector('.form-submit');
+  btn.textContent='Đang gửi...';btn.disabled=true;
+  try{
+    const res=await fetch('https://formspree.io/f/xojoljzg',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name,phone,san:sanname,address:addr,court,package:pkg,note,source:'XSmartLocker – Pickleball'})
+    });
+    if(res.ok){document.getElementById('formBlock').style.display='none';document.getElementById('formSuccess').style.display='block';}
+    else{alert('Có lỗi xảy ra. Vui lòng thử lại.');btn.textContent='Gửi yêu cầu tư vấn →';btn.disabled=false;}
+  }catch(err){
+    alert('Mất kết nối. Vui lòng thử lại.');btn.textContent='Gửi yêu cầu tư vấn →';btn.disabled=false;
+  }
+}
+</script>
+</body>
+</html>
