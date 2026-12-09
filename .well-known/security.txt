@@ -1,0 +1,4 @@
+Contact: mailto:marketing@adela.com.vn
+Expires: 2027-12-09T09:00:00.000Z
+Preferred-Languages: vi, en
+Canonical: https://xsmartlocker.adela.com.vn/.well-known/security.txt
