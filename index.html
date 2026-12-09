@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>XSmartLocker × ADELA — Smart Locker Cho Sân Pickleball</title>
-  <meta name="description" content="XSmartLocker × ADELA: Smart Locker cho sân Pickleball tích hợp tủ gửi đồ VIP, máy bán hàng tự động và xịt nước hoa QR. Hoàn vốn từ 2 tháng, 0đ nhân sự. Giá từ 36tr.">
+  <meta name="description" content="XSmartLocker × ADELA: Smart Locker cho sân Pickleball tích hợp gửi đồ VIP, vending và xịt nước hoa QR. Hoàn vốn từ 2 tháng, 0đ nhân sự. Giá từ 36tr.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Công ty Cổ phần ADELA Building">
   <meta name="theme-color" content="#0E241A">
@@ -1173,6 +1173,63 @@
       line-height: 1.7;
     }
 
+    /* ===== PILLAR ARTICLES ===== */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .article-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .article-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--emerald);
+      box-shadow: var(--shadow-md);
+    }
+    .article-cat {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+    .article-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--forest);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+    .article-card p {
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .article-more {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+    @media (max-width: 980px) {
+      .articles-grid { grid-template-columns: 1fr; }
+    }
+
     /* ===== FAQ ===== */
     .faq-list {
       max-width: 820px;
@@ -1971,6 +2028,44 @@
     </div>
   </section>
 
+  <!-- PILLAR KNOWLEDGE FOR PICKLEBALL CLUB OWNERS -->
+  <section id="insights" class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Cẩm nang chủ sân Pickleball</div>
+        <h2>Phân tích bài toán đầu tư &amp; <em>vận hành thực tế</em></h2>
+        <p>Tài liệu chuyên sâu từ đội ngũ ADELA giúp chủ sân tính kỹ dòng tiền, chọn gói đầu tư phù hợp và tự động hóa 100% khâu gửi đồ.</p>
+      </div>
+
+      <div class="articles-grid">
+        <a href="/smart-locker-san-pickleball-tang-doanh-thu" class="article-card">
+          <div>
+            <span class="article-cat">Mô hình P&amp;L</span>
+            <h3>Tăng doanh thu sân Pickleball 26 triệu/tháng với Smart Locker</h3>
+            <p>Bóc tách 3 nguồn thu tự động (Gửi đồ, Vending, Nước hoa QR) và lý do hoàn vốn tủ 51 triệu dự kiến chỉ từ 2 tháng.</p>
+          </div>
+          <span class="article-more">Đọc phân tích chi tiết →</span>
+        </a>
+        <a href="/so-sanh-mua-dut-va-thue-xsmartlocker" class="article-card">
+          <div>
+            <span class="article-cat">Tài chính đầu tư</span>
+            <h3>Mua đứt hay Thuê tủ XSmartLocker? So sánh dòng tiền 24 tháng</h3>
+            <p>Đối chiếu 10 tiêu chí giữa XSmartLocker 8 &amp; 18 theo hai hình thức sở hữu vĩnh viễn và thuê vốn thấp hoàn cọc 100%.</p>
+          </div>
+          <span class="article-more">Xem bảng so sánh →</span>
+        </a>
+        <a href="/tu-gui-do-thong-minh-san-pickleball-khong-nhan-vien" class="article-card">
+          <div>
+            <span class="article-cat">Vận hành 0 nhân sự</span>
+            <h3>Vận hành tủ gửi đồ sân Pickleball 0 nhân sự: Private &amp; QR</h3>
+            <p>Cách chia tỷ lệ ô Private VIP và Public QR không cần app, tích hợp nhận đơn Shopee tại sân và xử lý sự cố mất điện.</p>
+          </div>
+          <span class="article-more">Xem hướng dẫn →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section id="faq" class="section section-alt">
     <div class="container">
@@ -2115,14 +2210,15 @@
           <span class="brand-divider" aria-hidden="true"></span>
           <span class="brand-name">X<span>Smart</span>Locker</span>
         </a>
-        <p>Giải pháp Smart Locker chuyên biệt cho câu lạc bộ Pickleball &amp; thể thao, phát triển bởi Công ty Cổ phần ADELA Building (MST 0109853976).</p>
+        <p><strong>Giải pháp thuộc hệ sinh thái <a href="https://adela.com.vn/" target="_blank" rel="noopener">ADELA</a></strong> — Phát triển bởi Công ty Cổ phần ADELA Building (MST 0109853976).</p>
       </div>
       <div class="footer-links">
-        <a href="https://adela.com.vn/" target="_blank" rel="noopener">ADELA Building</a>
-        <a href="https://private.adela.com.vn/" target="_blank" rel="noopener">Private Locker</a>
-        <a href="https://vendingmachinelocker.adela.com.vn/" target="_blank" rel="noopener">Mini Vending</a>
+        <a href="https://adela.com.vn/" target="_blank" rel="noopener">Hệ sinh thái ADELA</a>
+        <a href="https://bar.adela.com.vn/" target="_blank" rel="noopener">Bar NightLocker</a>
         <a href="https://quangcao.adela.com.vn/" target="_blank" rel="noopener">ADELA Media</a>
-        <a href="mailto:tunglinh.nguyen@adela.com.vn">tunglinh.nguyen@adela.com.vn</a>
+        <a href="/gioi-thieu">Giới thiệu</a>
+        <a href="/chinh-sach-bao-mat">Chính sách bảo mật</a>
+        <a href="/dieu-khoan">Điều khoản</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -2237,7 +2333,8 @@
   }
   pnlCalc();
 
-  // Lead form (preserves Formspree endpoint + GA4 generate_lead event)
+  // Lead form — ready for ADELA Lead Sheet Apps Script webhook (Sheet 1_ZuX0ngnRLAI6cPBSbCNCWowytV2SdC-jhZnLqQii14) with Formspree active backup
+  const LEAD_SHEET_WEBHOOK_URL = '';
   async function submitForm(e) {
     e.preventDefault();
     const name = document.getElementById('fname').value.trim();
@@ -2252,16 +2349,44 @@
       alert('Vui lòng điền đầy đủ họ tên, số điện thoại, tên sân và địa chỉ.');
       return;
     }
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = params.get('utm_source') || 'direct';
+    const payload = {
+      name,
+      contact_name: name,
+      phone,
+      san: sanname,
+      partner_name: sanname + ' — ' + addr,
+      address: addr,
+      court,
+      package: pkg,
+      description: [pkg, court ? court + ' court' : '', note].filter(Boolean).join(' | '),
+      note,
+      utm_source: utmSource,
+      source: 'xsmartlocker.adela.com.vn'
+    };
+
     const btn = document.getElementById('submitBtn');
     btn.textContent = 'Đang gửi yêu cầu...';
     btn.disabled = true;
     try {
+      let ok = false;
+      if (LEAD_SHEET_WEBHOOK_URL) {
+        await fetch(LEAD_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        ok = true;
+      }
       const res = await fetch('https://formspree.io/f/xojoljzg', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ name, phone, san: sanname, address: addr, court, package: pkg, note, source: 'XSmartLocker – Pickleball' })
+        body: JSON.stringify(payload)
       });
-      if (res.ok) {
+      if (res.ok) ok = true;
+      if (ok) {
         if (typeof gtag === 'function') {
           gtag('event', 'generate_lead', { event_category: 'lead', event_label: pkg || 'XSmartLocker', value: 1 });
         }

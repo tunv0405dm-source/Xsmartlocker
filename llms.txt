@@ -1,13 +1,22 @@
 # XSmartLocker × ADELA
 
-> Giải pháp Smart Locker chuyên biệt cho sân Pickleball và câu lạc bộ thể thao tại Việt Nam, phát triển bởi Công ty Cổ phần ADELA Building (MST 0109853976). Tích hợp gửi đồ Private/Public, Vending máy bán hàng tự động kết nối Shopee, xịt nước hoa tự động thanh toán QR, giặt là add-on, CSKH tự động và Dashboard quản trị.
+> Giải pháp Smart Locker chuyên biệt cho sân Pickleball và câu lạc bộ thể thao tại Việt Nam — thuộc hệ sinh thái Công ty Cổ phần ADELA Building (https://adela.com.vn/, MST 0109853976). Tích hợp gửi đồ Private/Public, Vending máy bán hàng tự động kết nối Shopee, xịt nước hoa tự động thanh toán QR, giặt là add-on, CSKH tự động và Dashboard quản trị.
 
-- Website chính thức: https://xsmartlocker.adela.com.vn/
-- Tài liệu chi tiết cho AI: https://xsmartlocker.adela.com.vn/llms-full.txt
-- Công ty mẹ: https://adela.com.vn/
-- Liên hệ tư vấn: tunglinh.nguyen@adela.com.vn (Hà Nội & TP. Hồ Chí Minh)
+## Trang chính & Công cụ tương tác
+- Trang chủ & Máy tính hoàn vốn ROI: https://xsmartlocker.adela.com.vn/
+- Tài liệu chi tiết đầy đủ cho AI: https://xsmartlocker.adela.com.vn/llms-full.txt
 
-## Cấu hình & Bảng giá chính thức
-- **XSmartLocker 8** (Sân 2–4 court · 200×60×90cm · 8 ô: 6 lưu trữ + 1 vending + 1 nước hoa · WiFi + pin dự phòng 4h): Mua đứt **36.000.000 đ** | Thuê **1.000.000 đ/tháng** (đặt cọc hoàn lại 18.000.000 đ, tối thiểu 24 tháng).
-- **XSmartLocker 18** (Sân 4–8 court · 200×60×180cm · 18 ô: 16 lưu trữ + 1 vending + 1 nước hoa · Màn hình LED + API phần mềm đặt sân + tùy chỉnh màu/logo): Mua đứt **51.000.000 đ** | Thuê **1.400.000 đ/tháng** (đặt cọc hoàn lại 25.000.000 đ, tối thiểu 24 tháng).
-- Phí dịch vụ nền tảng ADELA: **0,5% doanh thu** (tối thiểu 3.500 đ/ngày). Bảo hành 12 tháng, lắp đặt trong 1 ngày.
+## Bài phân tích chuyên sâu (Pillar)
+- Tăng doanh thu sân Pickleball 26 triệu/tháng với Smart Locker: https://xsmartlocker.adela.com.vn/smart-locker-san-pickleball-tang-doanh-thu
+- Mua đứt hay Thuê tủ XSmartLocker? So sánh dòng tiền 24 tháng: https://xsmartlocker.adela.com.vn/so-sanh-mua-dut-va-thue-xsmartlocker
+- Vận hành tủ gửi đồ sân Pickleball 0 nhân sự (Private VIP & Public QR): https://xsmartlocker.adela.com.vn/tu-gui-do-thong-minh-san-pickleball-khong-nhan-vien
+
+## Thông tin doanh nghiệp (E-E-A-T)
+- Giới thiệu ADELA Building & XSmartLocker: https://xsmartlocker.adela.com.vn/gioi-thieu
+- Chính sách bảo mật: https://xsmartlocker.adela.com.vn/chinh-sach-bao-mat
+- Điều khoản dịch vụ: https://xsmartlocker.adela.com.vn/dieu-khoan
+
+## Hệ sinh thái ADELA
+- Trục thương hiệu gốc ADELA Building: https://adela.com.vn/
+- Tủ gửi đồ thông minh cho Bar / Pub / Lounge (NightLocker): https://bar.adela.com.vn/
+- Quảng cáo Smart Locker & LCD Chung cư (ADELA Media): https://quangcao.adela.com.vn/

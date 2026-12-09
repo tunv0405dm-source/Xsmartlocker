@@ -1,7 +1,8 @@
-# XSmartLocker × ADELA — Full Product & Commercial Specification
+# XSmartLocker × ADELA — Full Product, ROI & Ecosystem Specification
 
 - **Canonical URL:** https://xsmartlocker.adela.com.vn/
-- **Developer:** Công ty Cổ phần ADELA Building (MST: 0109853976) · https://adela.com.vn/
+- **Parent Ecosystem (The Hub):** Công ty Cổ phần ADELA Building (MST: 0109853976) · https://adela.com.vn/
+- **Headquarters:** Số 15 CTT7, Khu đô thị Kiến Hưng Luxury, Hà Nội
 - **Service Regions:** Hà Nội, TP. Hồ Chí Minh và toàn quốc (Việt Nam)
 - **Contact Email:** tunglinh.nguyen@adela.com.vn
 
@@ -13,7 +14,7 @@ XSmartLocker là hệ thống tủ thông minh tất-cả-trong-một thiết k�
 4. **Dịch vụ giặt là add-on:** Hội viên gửi đồ trong ô Private, đối tác giặt là thu gom và trả đồ sạch vào đúng ô; chủ sân hưởng hoa hồng theo đơn với 0đ vốn đầu tư thêm.
 5. **CSKH tự động & Dashboard quản trị:** Thông báo tự động qua App (check-in, mở tủ, đơn Shopee/giặt là, khuyến mãi) và theo dõi trạng thái từng ô, tồn kho, doanh thu thời gian thực trên Web & Mobile.
 
-## 2. So sánh 2 cấu hình & Bảng giá
+## 2. So sánh 2 cấu hình & Bảng giá chính thức
 | Thông số | XSmartLocker 8 | XSmartLocker 18 |
 | :--- | :--- | :--- |
 | Quy mô phù hợp | Sân 2–4 court | Sân 4–8 court (Phổ biến nhất) |
@@ -32,7 +33,16 @@ XSmartLocker là hệ thống tủ thông minh tất-cả-trong-một thiết k�
 - Nước hoa tự động (~20.000đ/lần xịt, biên ~72%): lợi nhuận gộp ~7.488.000 đ/tháng.
 - Lợi nhuận ròng ước tính kịch bản đầy đủ: **~26 triệu đ/tháng** → hoàn vốn tủ 51 triệu trong khoảng **~2 tháng**.
 
-## 4. Quy trình triển khai 3 bước
-1. **Khảo sát & tư vấn miễn phí** mặt bằng, vị trí đặt tủ, cấu hình ô.
-2. **Ký hợp đồng & sản xuất** tùy chỉnh màu sắc/logo theo brand sân (2–3 tuần).
-3. **Lắp đặt & Go-live** trong 1 ngày kèm hướng dẫn nhân sự sân.
+## 4. Danh mục URL sống trên xsmartlocker.adela.com.vn
+- https://xsmartlocker.adela.com.vn/
+- https://xsmartlocker.adela.com.vn/smart-locker-san-pickleball-tang-doanh-thu
+- https://xsmartlocker.adela.com.vn/so-sanh-mua-dut-va-thue-xsmartlocker
+- https://xsmartlocker.adela.com.vn/tu-gui-do-thong-minh-san-pickleball-khong-nhan-vien
+- https://xsmartlocker.adela.com.vn/gioi-thieu
+- https://xsmartlocker.adela.com.vn/chinh-sach-bao-mat
+- https://xsmartlocker.adela.com.vn/dieu-khoan
+
+## 5. Hệ sinh thái liên kết ADELA Building
+- Hub gốc: https://adela.com.vn/
+- Bar NightLocker (tủ giữ đồ quán Bar/Pub/Lounge): https://bar.adela.com.vn/
+- ADELA Media (quảng cáo Smart Locker & màn hình LCD): https://quangcao.adela.com.vn/
