@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>XSmartLocker × ADELA — Smart Locker cho sân Pickleball</title>
+<meta name="description" content="XSmartLocker × ADELA — Giải pháp Smart Locker cho sân Pickleball: tủ gửi đồ VIP, vending bán hàng tự động và xịt nước hoa tự động. Hoàn vốn từ 2 tháng, vận hành 0đ nhân sự.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://xsmartlocker.adela.com.vn/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CLZ7DLL915"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CLZ7DLL915');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -782,7 +793,7 @@ async function submitForm(){
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({name,phone,san:sanname,address:addr,court,package:pkg,note,source:'XSmartLocker – Pickleball'})
     });
-    if(res.ok){document.getElementById('formBlock').style.display='none';document.getElementById('formSuccess').style.display='block';}
+    if(res.ok){if(typeof gtag==='function'){gtag('event','generate_lead',{event_category:'lead',event_label:pkg||'XSmartLocker',value:1});}document.getElementById('formBlock').style.display='none';document.getElementById('formSuccess').style.display='block';}
     else{alert('Có lỗi xảy ra. Vui lòng thử lại.');btn.textContent='Gửi yêu cầu tư vấn →';btn.disabled=false;}
   }catch(err){
     alert('Mất kết nối. Vui lòng thử lại.');btn.textContent='Gửi yêu cầu tư vấn →';btn.disabled=false;
