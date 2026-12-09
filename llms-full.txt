@@ -1,0 +1,38 @@
+# XSmartLocker × ADELA — Full Product & Commercial Specification
+
+- **Canonical URL:** https://xsmartlocker.adela.com.vn/
+- **Developer:** Công ty Cổ phần ADELA Building (MST: 0109853976) · https://adela.com.vn/
+- **Service Regions:** Hà Nội, TP. Hồ Chí Minh và toàn quốc (Việt Nam)
+- **Contact Email:** tunglinh.nguyen@adela.com.vn
+
+## 1. Tổng quan giải pháp
+XSmartLocker là hệ thống tủ thông minh tất-cả-trong-một thiết kế riêng cho sân Pickleball và câu lạc bộ thể thao, giúp chủ sân vừa nâng tầm trải nghiệm khách hàng vừa khai thác 3 nguồn thu thụ động (cùng 1 nguồn thu hoa hồng mở rộng) mà không tốn chi phí nhân sự vận hành:
+1. **Gửi giữ đồ thông minh:** Chia 2 nhóm ô **Private Locker** (hội viên VIP có giá treo quần áo, ổ cắm sạc thiết bị, mở bằng App/QR/SMS PIN, đặt dịch vụ giặt là add-on) và **Public Locker** (khách vãng lai quét QR không cần tải app, thuê theo giờ 1h/2h/cả ngày, kết nối Shopee nhận đơn TMĐT tại sân, có khóa cơ dự phòng).
+2. **Vending machine tích hợp Shopee:** Cơ chế lò xo bán nước điện giải, bóng Pickleball, quấn cán, phụ kiện thể thao; thanh toán QR tự động 24/7; biên lợi nhuận trung bình ~55%.
+3. **Module xịt nước hoa tự động:** Motor cam-press định lượng ~0,4ml/lần xịt (1 chai 100ml ≈ 250 lần xịt), thanh toán QR trực tiếp, biên lợi nhuận 60–80%, không cần bảo quản lạnh.
+4. **Dịch vụ giặt là add-on:** Hội viên gửi đồ trong ô Private, đối tác giặt là thu gom và trả đồ sạch vào đúng ô; chủ sân hưởng hoa hồng theo đơn với 0đ vốn đầu tư thêm.
+5. **CSKH tự động & Dashboard quản trị:** Thông báo tự động qua App (check-in, mở tủ, đơn Shopee/giặt là, khuyến mãi) và theo dõi trạng thái từng ô, tồn kho, doanh thu thời gian thực trên Web & Mobile.
+
+## 2. So sánh 2 cấu hình & Bảng giá
+| Thông số | XSmartLocker 8 | XSmartLocker 18 |
+| :--- | :--- | :--- |
+| Quy mô phù hợp | Sân 2–4 court | Sân 4–8 court (Phổ biến nhất) |
+| Kích thước (C×S×D) | 200 × 60 × 90 cm | 200 × 60 × 180 cm |
+| Cấu trúc ô | 8 ô (6 lưu trữ + 1 vending + 1 nước hoa) | 18 ô (16 lưu trữ + 1 vending + 1 nước hoa) |
+| Mở khóa & Kết nối | QR · App · SMS PIN · WiFi · Pin dự phòng 4h | QR · App · SMS PIN · WiFi · Màn hình LED trạng thái |
+| Tùy chỉnh & Tích hợp | Chuẩn ADELA | API phần mềm đặt sân · Logo & màu sắc theo brand sân |
+| Giá mua đứt (sở hữu vĩnh viễn) | **36.000.000 đ** | **51.000.000 đ** |
+| Giá thuê (tối thiểu 24 tháng) | **1.000.000 đ/tháng** (Cọc hoàn lại 18.000.000 đ) | **1.400.000 đ/tháng** (Cọc hoàn lại 25.000.000 đ) |
+| Phí dịch vụ nền tảng ADELA | 0,5% doanh thu (tối thiểu 3.500 đ/ngày) | 0,5% doanh thu (tối thiểu 3.500 đ/ngày) |
+| Bảo hành & Lắp đặt | Lắp đặt 1 ngày, training staff, bảo hành 12 tháng | Lắp đặt 1 ngày, training staff, bảo hành 12 tháng, hỗ trợ ưu tiên 24h |
+
+## 3. Hiệu quả đầu tư tham khảo (XSmartLocker 18 · 26 ngày/tháng)
+- Gửi đồ (16 ô × 20.000đ/lượt × 2 lượt/ngày × 26 ngày): ~16.640.000 đ/tháng.
+- Vending (biên ~55%): lợi nhuận gộp ~3.500.000 đ/tháng.
+- Nước hoa tự động (~20.000đ/lần xịt, biên ~72%): lợi nhuận gộp ~7.488.000 đ/tháng.
+- Lợi nhuận ròng ước tính kịch bản đầy đủ: **~26 triệu đ/tháng** → hoàn vốn tủ 51 triệu trong khoảng **~2 tháng**.
+
+## 4. Quy trình triển khai 3 bước
+1. **Khảo sát & tư vấn miễn phí** mặt bằng, vị trí đặt tủ, cấu hình ô.
+2. **Ký hợp đồng & sản xuất** tùy chỉnh màu sắc/logo theo brand sân (2–3 tuần).
+3. **Lắp đặt & Go-live** trong 1 ngày kèm hướng dẫn nhân sự sân.

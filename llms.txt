@@ -1,0 +1,13 @@
+# XSmartLocker × ADELA
+
+> Giải pháp Smart Locker chuyên biệt cho sân Pickleball và câu lạc bộ thể thao tại Việt Nam, phát triển bởi Công ty Cổ phần ADELA Building (MST 0109853976). Tích hợp gửi đồ Private/Public, Vending máy bán hàng tự động kết nối Shopee, xịt nước hoa tự động thanh toán QR, giặt là add-on, CSKH tự động và Dashboard quản trị.
+
+- Website chính thức: https://xsmartlocker.adela.com.vn/
+- Tài liệu chi tiết cho AI: https://xsmartlocker.adela.com.vn/llms-full.txt
+- Công ty mẹ: https://adela.com.vn/
+- Liên hệ tư vấn: tunglinh.nguyen@adela.com.vn (Hà Nội & TP. Hồ Chí Minh)
+
+## Cấu hình & Bảng giá chính thức
+- **XSmartLocker 8** (Sân 2–4 court · 200×60×90cm · 8 ô: 6 lưu trữ + 1 vending + 1 nước hoa · WiFi + pin dự phòng 4h): Mua đứt **36.000.000 đ** | Thuê **1.000.000 đ/tháng** (đặt cọc hoàn lại 18.000.000 đ, tối thiểu 24 tháng).
+- **XSmartLocker 18** (Sân 4–8 court · 200×60×180cm · 18 ô: 16 lưu trữ + 1 vending + 1 nước hoa · Màn hình LED + API phần mềm đặt sân + tùy chỉnh màu/logo): Mua đứt **51.000.000 đ** | Thuê **1.400.000 đ/tháng** (đặt cọc hoàn lại 25.000.000 đ, tối thiểu 24 tháng).
+- Phí dịch vụ nền tảng ADELA: **0,5% doanh thu** (tối thiểu 3.500 đ/ngày). Bảo hành 12 tháng, lắp đặt trong 1 ngày.

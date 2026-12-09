@@ -1,9 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://xsmartlocker.adela.com.vn/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://xsmartlocker.adela.com.vn/xsmartlocker-hero-san-pickleball.webp</image:loc>
+      <image:title>XSmartLocker 18 tại khu lounge sân Pickleball</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://xsmartlocker.adela.com.vn/xsmartlocker-ngan-private-vip.webp</image:loc>
+      <image:title>Ngăn Private Locker tích hợp giá treo đồ và ổ cắm sạc</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://xsmartlocker.adela.com.vn/xsmartlocker-vending-nuoc-hoa.webp</image:loc>
+      <image:title>Ngăn Vending máy bán hàng tự động và module xịt nước hoa QR</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://xsmartlocker.adela.com.vn/xsmartlocker-khach-quet-qr.webp</image:loc>
+      <image:title>Người chơi Pickleball quét mã QR mở ngăn Public Locker</image:title>
+    </image:image>
   </url>
 </urlset>
