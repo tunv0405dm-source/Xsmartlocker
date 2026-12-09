@@ -2134,20 +2134,24 @@
 
         <div class="form-card">
           <form id="formBlock" onsubmit="submitForm(event)" novalidate>
+            <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;" aria-hidden="true">
+              <label for="fgotcha">Không điền trường này</label>
+              <input type="text" name="_gotcha" id="fgotcha" tabindex="-1" autocomplete="off" maxlength="100">
+            </div>
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="fname">Họ và tên *</label>
-                <input type="text" class="form-control" id="fname" placeholder="Nguyễn Văn A" required>
+                <input type="text" class="form-control" id="fname" placeholder="Nguyễn Văn A" maxlength="80" autocomplete="name" required>
               </div>
               <div class="form-group">
                 <label class="form-label" for="fphone">Số điện thoại *</label>
-                <input type="tel" class="form-control" id="fphone" placeholder="09xxxxxxxx" required>
+                <input type="tel" class="form-control" id="fphone" placeholder="09xxxxxxxx" maxlength="20" autocomplete="tel" required>
               </div>
             </div>
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="fsanname">Tên sân / Thương hiệu *</label>
-                <input type="text" class="form-control" id="fsanname" placeholder="VD: Court 79 Pickleball" required>
+                <input type="text" class="form-control" id="fsanname" placeholder="VD: Court 79 Pickleball" maxlength="120" required>
               </div>
               <div class="form-group">
                 <label class="form-label" for="fcourt">Quy mô số court</label>
@@ -2161,7 +2165,7 @@
             </div>
             <div class="form-group">
               <label class="form-label" for="faddress">Địa chỉ sân *</label>
-              <input type="text" class="form-control" id="faddress" placeholder="VD: Quận Cầu Giấy, Hà Nội" required>
+              <input type="text" class="form-control" id="faddress" placeholder="VD: Quận Cầu Giấy, Hà Nội" maxlength="200" required>
             </div>
             <div class="form-group">
               <label class="form-label">Cấu hình quan tâm</label>
@@ -2182,7 +2186,7 @@
             </div>
             <div class="form-group">
               <label class="form-label" for="fnote">Ghi chú thêm</label>
-              <textarea class="form-control" id="fnote" rows="3" placeholder="Quan tâm mua đứt hay thuê tủ, nhu cầu phối màu logo sân..."></textarea>
+              <textarea class="form-control" id="fnote" rows="3" maxlength="500" placeholder="Quan tâm mua đứt hay thuê tủ, nhu cầu phối màu logo sân..."></textarea>
             </div>
             <button type="submit" class="form-submit" id="submitBtn">Gửi yêu cầu tư vấn miễn phí</button>
             <p class="form-privacy">Thông tin được bảo mật và chỉ sử dụng để ADELA gửi báo giá tư vấn.</p>
@@ -2211,12 +2215,12 @@
           <span class="brand-divider" aria-hidden="true"></span>
           <span class="brand-name">X<span>Smart</span>Locker</span>
         </a>
-        <p><strong>Giải pháp thuộc hệ sinh thái <a href="https://adela.com.vn/" target="_blank" rel="noopener">ADELA</a></strong> — Phát triển bởi Công ty Cổ phần ADELA Building (MST 0109853976).</p>
+        <p><strong>Giải pháp thuộc hệ sinh thái <a href="https://adela.com.vn/" target="_blank" rel="noopener noreferrer">ADELA</a></strong> — Phát triển bởi Công ty Cổ phần ADELA Building (MST 0109853976).</p>
       </div>
       <div class="footer-links">
-        <a href="https://adela.com.vn/" target="_blank" rel="noopener">Hệ sinh thái ADELA</a>
-        <a href="https://bar.adela.com.vn/" target="_blank" rel="noopener">Bar NightLocker</a>
-        <a href="https://quangcao.adela.com.vn/" target="_blank" rel="noopener">ADELA Media</a>
+        <a href="https://adela.com.vn/" target="_blank" rel="noopener noreferrer">Hệ sinh thái ADELA</a>
+        <a href="https://bar.adela.com.vn/" target="_blank" rel="noopener noreferrer">Bar NightLocker</a>
+        <a href="https://quangcao.adela.com.vn/" target="_blank" rel="noopener noreferrer">ADELA Media</a>
         <a href="/gioi-thieu">Giới thiệu</a>
         <a href="/chinh-sach-bao-mat">Chính sách bảo mật</a>
         <a href="/dieu-khoan">Điều khoản</a>
@@ -2334,20 +2338,42 @@
   }
   pnlCalc();
 
-  // Lead form — ready for ADELA Lead Sheet Apps Script webhook (Sheet 1_ZuX0ngnRLAI6cPBSbCNCWowytV2SdC-jhZnLqQii14) with Formspree active backup
+  // Lead form — honeypot, maxlength, 30s anti-spam cooldown, Apps Script ready + Formspree active backup
   const LEAD_SHEET_WEBHOOK_URL = '';
+  const FORM_COOLDOWN_MS = 30000;
+  let lastLeadSubmitAt = 0;
   async function submitForm(e) {
     e.preventDefault();
-    const name = document.getElementById('fname').value.trim();
-    const phone = document.getElementById('fphone').value.trim();
-    const sanname = document.getElementById('fsanname').value.trim();
-    const addr = document.getElementById('faddress').value.trim();
+    const gotcha = (document.getElementById('fgotcha')?.value || '').trim();
+    if (gotcha) {
+      document.getElementById('formBlock').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+      return;
+    }
+
+    const nowMs = Date.now();
+    let storedTs = lastLeadSubmitAt;
+    try { storedTs = Math.max(storedTs, Number(localStorage.getItem('xsl_lead_last_ts') || '0')); } catch (_) {}
+    if (nowMs - storedTs < FORM_COOLDOWN_MS) {
+      const waitSec = Math.ceil((FORM_COOLDOWN_MS - (nowMs - storedTs)) / 1000);
+      alert('Bạn vừa gửi yêu cầu. Vui lòng đợi ' + waitSec + ' giây trước khi gửi lại.');
+      return;
+    }
+
+    const name = document.getElementById('fname').value.trim().slice(0, 80);
+    const phone = document.getElementById('fphone').value.trim().slice(0, 20);
+    const sanname = document.getElementById('fsanname').value.trim().slice(0, 120);
+    const addr = document.getElementById('faddress').value.trim().slice(0, 200);
     const court = document.getElementById('fcourt').value;
     const pkg = document.querySelector('input[name="pkg"]:checked')?.value || '';
-    const note = document.getElementById('fnote').value.trim();
+    const note = document.getElementById('fnote').value.trim().slice(0, 500);
 
     if (!name || !phone || !sanname || !addr) {
       alert('Vui lòng điền đầy đủ họ tên, số điện thoại, tên sân và địa chỉ.');
+      return;
+    }
+    if (!/^[0-9+()\-\s]{8,20}$/.test(phone)) {
+      alert('Vui lòng nhập số điện thoại hợp lệ (8–20 ký tự).');
       return;
     }
     const params = new URLSearchParams(window.location.search);
@@ -2388,6 +2414,8 @@
       });
       if (res.ok) ok = true;
       if (ok) {
+        lastLeadSubmitAt = Date.now();
+        try { localStorage.setItem('xsl_lead_last_ts', String(lastLeadSubmitAt)); } catch (_) {}
         if (typeof gtag === 'function') {
           gtag('event', 'generate_lead', { event_category: 'lead', event_label: pkg || 'XSmartLocker', value: 1 });
         }
