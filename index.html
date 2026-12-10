@@ -2338,8 +2338,8 @@
   }
   pnlCalc();
 
-  // Lead form — honeypot, maxlength, 30s anti-spam cooldown, Apps Script ready + Formspree active backup
-  const LEAD_SHEET_WEBHOOK_URL = '';
+  // Lead form — honeypot, maxlength, 30s anti-spam cooldown, ADELA Lead Router Universal + Formspree backup
+  const LEAD_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyJsQDEkFNWAv8dJ0w9N32gZQFxvUvu0MNRUdHjVmOm9TMtT2gossCTpCbWS98jZdB0-w/exec?site=xsmartlocker';
   const FORM_COOLDOWN_MS = 30000;
   let lastLeadSubmitAt = 0;
   async function submitForm(e) {
@@ -2378,16 +2378,28 @@
     }
     const params = new URLSearchParams(window.location.search);
     const utmSource = params.get('utm_source') || 'direct';
-    const payload = {
+    const description = [pkg, court ? court + ' court' : '', note].filter(Boolean).join(' | ');
+    const partnerName = sanname + ' — ' + addr;
+    const sheetPayload = {
+      site: 'xsmartlocker',
+      contact_name: name,
+      phone,
+      email_from: '',
+      partner_name: partnerName,
+      description,
+      utm_source: utmSource,
+      _gotcha: gotcha
+    };
+    const formspreePayload = {
       name,
       contact_name: name,
       phone,
       san: sanname,
-      partner_name: sanname + ' — ' + addr,
+      partner_name: partnerName,
       address: addr,
       court,
       package: pkg,
-      description: [pkg, court ? court + ' court' : '', note].filter(Boolean).join(' | '),
+      description,
       note,
       utm_source: utmSource,
       source: 'xsmartlocker.adela.com.vn'
@@ -2398,21 +2410,23 @@
     btn.disabled = true;
     try {
       let ok = false;
-      if (LEAD_SHEET_WEBHOOK_URL) {
-        await fetch(LEAD_SHEET_WEBHOOK_URL, {
+      try {
+        await fetch(LEAD_WEBHOOK_URL, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(sheetPayload)
         });
         ok = true;
-      }
-      const res = await fetch('https://formspree.io/f/xojoljzg', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (res.ok) ok = true;
+      } catch (_) {}
+      try {
+        const res = await fetch('https://formspree.io/f/xojoljzg', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(formspreePayload)
+        });
+        if (res.ok) ok = true;
+      } catch (_) {}
       if (ok) {
         lastLeadSubmitAt = Date.now();
         try { localStorage.setItem('xsl_lead_last_ts', String(lastLeadSubmitAt)); } catch (_) {}
