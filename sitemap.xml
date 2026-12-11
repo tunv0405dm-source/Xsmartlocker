@@ -70,8 +70,18 @@
     </image:image>
   </url>
   <url>
+    <loc>https://xsmartlocker.adela.com.vn/chi-phi-dau-tu-tien-ich-phu-tro-san-pickleball-2026</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://xsmartlocker.adela.com.vn/xsmartlocker-hero-san-pickleball.webp</image:loc>
+      <image:title>Dự toán chi phí đầu tư tiện ích phụ trợ XSmartLocker 18 cho cụm 4–8 sân Pickleball 2026</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://xsmartlocker.adela.com.vn/tin-tuc</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
