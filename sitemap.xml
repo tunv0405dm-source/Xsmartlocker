@@ -80,8 +80,18 @@
     </image:image>
   </url>
   <url>
+    <loc>https://xsmartlocker.adela.com.vn/checklist-van-hanh-san-pickleball-tu-dong-2026</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://xsmartlocker.adela.com.vn/xsmartlocker-khach-quet-qr.webp</image:loc>
+      <image:title>Checklist vận hành cụm sân Pickleball tự động không cần lễ tân với XSmartLocker</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://xsmartlocker.adela.com.vn/tin-tuc</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

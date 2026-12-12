@@ -2,9 +2,10 @@
 
 Official static web platform & interactive ROI / P&L calculator for **XSmartLocker × ADELA** — an all-in-one smart locker, QR vending, and automated perfume module designed for Pickleball & sports clubs in Vietnam, developed by **ADELA Building JSC** ([adela.com.vn](https://adela.com.vn/), Tax ID: `0109853976`).
 
-- **Live Website & Interactive ROI Calculator:** https://xsmartlocker.adela.com.vn/?utm_source=github&utm_medium=organic_social
-- **2026 Pickleball Club CAPEX & Payback Guide:** https://xsmartlocker.adela.com.vn/chi-phi-dau-tu-tien-ich-phu-tro-san-pickleball-2026?utm_source=github&utm_medium=organic_social
-- **Knowledge Hub (`/tin-tuc`):** https://xsmartlocker.adela.com.vn/tin-tuc?utm_source=github&utm_medium=organic_social
+- **Live Website & Interactive ROI Calculator:** https://xsmartlocker.adela.com.vn/?utm_source=github&utm_medium=organic_social&utm_campaign=kpi_dec2026
+- **2026 Unmanned Pickleball Club Checklist:** https://xsmartlocker.adela.com.vn/checklist-van-hanh-san-pickleball-tu-dong-2026?utm_source=github&utm_medium=organic_social&utm_campaign=kpi_dec2026
+- **2026 Pickleball Club CAPEX & Payback Guide:** https://xsmartlocker.adela.com.vn/chi-phi-dau-tu-tien-ich-phu-tro-san-pickleball-2026?utm_source=github&utm_medium=organic_social&utm_campaign=kpi_dec2026
+- **Knowledge Hub (`/tin-tuc`):** https://xsmartlocker.adela.com.vn/tin-tuc?utm_source=github&utm_medium=organic_social&utm_campaign=kpi_dec2026
 
 ## Architecture Overview
 - **Zero-framework static HTML/CSS/JS** hosted on Cloudflare Pages for sub-second load times and full bot/LLM crawlability.
